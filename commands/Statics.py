@@ -18,7 +18,6 @@ UI_STL_REFINEMENT_MEDIUM_VALUE = 'Medium'                                       
 UI_STL_REFINEMENT_LOW_VALUE = 'Low'                                                         # refinement low
 UI_STL_REFINEMENT_CUSTOM_VALUE = 'Custom'                                                   # refinement custom
 UI_SELECTION_FILTER_BODY_VALUE = 'SolidBodies'                                              # Filter name Solid Body
-#UI_EXPORT_TYPES_STL_VALUE = 'stl'                                                           # STL format
 UI_SHOW_SUMMARY_FOR_INFO_VALUE = 'Info'                                                     # Show info, warning and error messages
 UI_SHOW_SUMMARY_FOR_WARNING_VALUE = 'Warning'                                               # Show warning and error messages
 UI_SHOW_SUMMARY_FOR_ERROR_VALUE= 'Error'                                                    # Show error messages
@@ -139,7 +138,6 @@ CONF_VERSION_KEY = 'version'                                                    
 CONF_VERSION_DEFAULT = '1.2.0'                                                              # Default version of the default configuration
 
 # configuration - export options
-#CONF_EXPORT_OPTIONS_TYPE_DEFAULT = [UI_EXPORT_TYPES_STL_VALUE]                         # Valid values STEP, STL
 CONF_EXPORT_OPTIONS_EXCLUDE_LINKS_KEY = 'excludeExternalLinks'                              # Name of the element that contains the export types
 CONF_EXPORT_OPTIONS_EXCLUDE_LINKS_DEFAULT = False                                           # True if external links should be exclude, otherwise False
 CONF_EXPORT_OPTIONS_EXCLUDE_COMPONENTS_KEY = 'excludeComponents'                            # List of occurrences that should be excluded
