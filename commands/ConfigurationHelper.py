@@ -122,40 +122,6 @@ def _writeJsonToFile(filePath, data):
         jsonOutFile.flush()
 
 
-def _migrateStructureEntries(configuration, configurationName):
-    modified = False
-
-    stepValues = configuration.get(CONF_STEP_STRUCTURE_KEY, [])
-    if UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE_DEPRECATED in stepValues:
-        logger.warning(
-            "Found deprecated entry in %s step structure. Updating it from %s to %s.",
-            configurationName,
-            UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE_DEPRECATED,
-            UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE
-        )
-        stepValues.remove(UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE_DEPRECATED)
-        if UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE not in stepValues:
-            stepValues.append(UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE)
-        configuration[CONF_STEP_STRUCTURE_KEY] = stepValues
-        modified = True
-
-    f3dValues = configuration.get(CONF_F3D_STRUCTURE_KEY, [])
-    if UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE_DEPRECATED in f3dValues:
-        logger.warning(
-            "Found deprecated entry in %s f3d structure. Updating it from %s to %s.",
-            configurationName,
-            UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE_DEPRECATED,
-            UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE
-        )
-        f3dValues.remove(UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE_DEPRECATED)
-        if UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE not in f3dValues:
-            f3dValues.append(UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE)
-        configuration[CONF_F3D_STRUCTURE_KEY] = f3dValues
-        modified = True
-
-    return modified
-
-
 def _mergeMissingKeys(targetConfiguration, sourceConfiguration, configurationName):
     modified = False
 
@@ -319,9 +285,6 @@ def initializeConfiguration(document, attributeGroup, attributeKey, generatedCon
         defaultConfiguration[CONF_VERSION_KEY] = generatedVersion
         modified = True
 
-    if _migrateStructureEntries(defaultConfiguration, "default"):
-        modified = True
-
     if modified:
         writeDefaultConfiguration()
 
@@ -339,9 +302,6 @@ def initializeConfiguration(document, attributeGroup, attributeKey, generatedCon
             logger.debug("no project configuration found in %s", projectConfigurationPath)
 
         projectModified = False
-
-        if _migrateStructureEntries(projectConfiguration, "project"):
-            projectModified = True
 
         # Keep project config as a full JSON config for simplicity.
         if _mergeMissingKeys(projectConfiguration, defaultConfiguration, "project configuration"):

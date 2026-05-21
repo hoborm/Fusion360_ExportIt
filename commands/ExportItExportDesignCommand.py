@@ -35,20 +35,6 @@ def createDefaultConfiguration():
     defaultConfiguration[CONF_STL_MAX_EDGE_LENGTH_KEY] = CONF_STL_MAX_EDGE_LENGTH_DEFAULT
     defaultConfiguration[CONF_STL_ASPECT_RATIO_KEY] = CONF_STL_ASPECT_RATIO_DEFAULT
     
-    # 3mf options
-    defaultConfiguration[CONF_3MF_STRUCTURE_KEY] = CONF_3MF_STRUCTURE_DEFAULT
-    defaultConfiguration[CONF_3MF_REFINEMENT_KEY] = CONF_3MF_REFINEMENT_DEFAULT
-    defaultConfiguration[CONF_3MF_SURFACE_DEVIATION_KEY] = CONF_3MF_SURFACE_DEVIATION_DEFAULT
-    defaultConfiguration[CONF_3MF_NORMAL_DEVIATION_KEY] = CONF_3MF_NORMAL_DEVIATION_DEFAULT
-    defaultConfiguration[CONF_3MF_MAX_EDGE_LENGTH_KEY] = CONF_3MF_MAX_EDGE_LENGTH_DEFAULT
-    defaultConfiguration[CONF_3MF_ASPECT_RATIO_KEY] = CONF_3MF_ASPECT_RATIO_DEFAULT
-
-    # step options
-    defaultConfiguration[CONF_STEP_STRUCTURE_KEY] = CONF_STEP_STRUCTURE_DEFAULT
-
-    # f3d options
-    defaultConfiguration[CONF_F3D_STRUCTURE_KEY] = CONF_F3D_STRUCTURE_DEFAULT
-
     # export directory options
     defaultConfiguration[CONF_EXPORT_DIRECTORY_CONFIGURE_KEY] = UI_EXPORT_DIRECTORY_CONFIGURE_DEFAULT_VALUE
     defaultConfiguration[CONF_EXPORT_DIRECTORY_KEY] = CONF_EXPORT_DIRECTORY_DEFAULT
@@ -142,25 +128,6 @@ def initializeUi(inputs :adsk.core.CommandInputs, configurationOnly, checkForUpd
     addFloatInputSpinnerToGroup(UI_STL_OPTIONS_GROUP_ID, CONF_STL_NORMAL_DEVIATION_KEY, UI_STL_NORMAL_DEVIATION_NAME, "", UI_STL_NORMAL_DEVIATION_MIN, UI_STL_NORMAL_DEVIATION_MAX, UI_STL_NORMAL_DEVIATION_STEP,getConfiguration( CONF_STL_NORMAL_DEVIATION_KEY))
     addFloatInputSpinnerToGroup(UI_STL_OPTIONS_GROUP_ID, CONF_STL_MAX_EDGE_LENGTH_KEY, UI_STL_MAX_EDGE_LENGTH_NAME, "", UI_STL_MAX_EDGE_LENGTH_MIN, UI_STL_MAX_EDGE_LENGTH_MAX, UI_STL_MAX_EDGE_LENGTH_STEP, getConfiguration(CONF_STL_MAX_EDGE_LENGTH_KEY))
     addFloatInputSpinnerToGroup(UI_STL_OPTIONS_GROUP_ID, CONF_STL_ASPECT_RATIO_KEY, UI_STL_ASPECT_RATIO_NAME, "", UI_STL_ASPECT_RATIO_MIN, UI_STL_ASPECT_RATIO_MAX, UI_STL_ASPECT_RATIO_STEP, getConfiguration(CONF_STL_ASPECT_RATIO_KEY))
-
-    # 3mf export
-    addGroupToTab(UI_EXPORT_TAB_ID, UI_3MF_OPTIONS_GROUP_ID, UI_3MF_OPTIONS_GROUP_NAME, True)
-    addCheckBoxDropDown(UI_3MF_OPTIONS_GROUP_ID, CONF_3MF_STRUCTURE_KEY, UI_3MF_STRUCTURE_NAME, UI_3MF_STRUCTURE_VALUES, getConfiguration(CONF_3MF_STRUCTURE_KEY))
-    addCheckBoxDropDown(UI_3MF_OPTIONS_GROUP_ID, CONF_3MF_REFINEMENT_KEY, UI_3MF_REFINEMENT_NAME, UI_3MF_REFINEMENT_VALUES, getConfiguration(CONF_3MF_REFINEMENT_KEY))
-
-    addFloatInputSpinnerToGroup(UI_3MF_OPTIONS_GROUP_ID, CONF_3MF_SURFACE_DEVIATION_KEY, UI_3MF_SURFACE_DEVIATION_NAME, "", UI_3MF_SURFACE_DEVIATION_MIN, UI_3MF_SURFACE_DEVIATION_MAX, UI_3MF_SURFACE_DEVIATION_STEP, getConfiguration(CONF_3MF_SURFACE_DEVIATION_KEY))
-    addFloatInputSpinnerToGroup(UI_3MF_OPTIONS_GROUP_ID, CONF_3MF_NORMAL_DEVIATION_KEY, UI_3MF_NORMAL_DEVIATION_NAME, "", UI_3MF_NORMAL_DEVIATION_MIN, UI_3MF_NORMAL_DEVIATION_MAX, UI_3MF_NORMAL_DEVIATION_STEP,getConfiguration( CONF_3MF_NORMAL_DEVIATION_KEY))
-    addFloatInputSpinnerToGroup(UI_3MF_OPTIONS_GROUP_ID, CONF_3MF_MAX_EDGE_LENGTH_KEY, UI_3MF_MAX_EDGE_LENGTH_NAME, "", UI_3MF_MAX_EDGE_LENGTH_MIN, UI_3MF_MAX_EDGE_LENGTH_MAX, UI_3MF_MAX_EDGE_LENGTH_STEP, getConfiguration(CONF_3MF_MAX_EDGE_LENGTH_KEY))
-    addFloatInputSpinnerToGroup(UI_3MF_OPTIONS_GROUP_ID, CONF_3MF_ASPECT_RATIO_KEY, UI_3MF_ASPECT_RATIO_NAME, "", UI_3MF_ASPECT_RATIO_MIN, UI_3MF_ASPECT_RATIO_MAX, UI_3MF_ASPECT_RATIO_STEP, getConfiguration(CONF_3MF_ASPECT_RATIO_KEY))
-
-    # step export
-    addGroupToTab(UI_EXPORT_TAB_ID, UI_STEP_OPTIONS_GROUP_ID, UI_STEP_OPTIONS_GROUP_NAME, True)
-    addCheckBoxDropDown(UI_STEP_OPTIONS_GROUP_ID, CONF_STEP_STRUCTURE_KEY, UI_STEP_STRUCTURE_NAME, UI_STEP_STRUCTURE_VALUES, getConfiguration(CONF_STEP_STRUCTURE_KEY))
-
-    # f3d export
-    addGroupToTab(UI_EXPORT_TAB_ID, UI_F3D_OPTIONS_GROUP_ID, UI_F3D_OPTIONS_GROUP_NAME, True)
-    addCheckBoxDropDown(UI_F3D_OPTIONS_GROUP_ID, CONF_F3D_STRUCTURE_KEY, UI_F3D_STRUCTURE_NAME, UI_F3D_STRUCTURE_VALUES, getConfiguration(CONF_F3D_STRUCTURE_KEY))
-
     # location
     addTab(inputs, UI_LOCATION_TAB_ID, UI_LOCATION_TAB_ID, False)
 
@@ -215,7 +182,6 @@ def initializeUi(inputs :adsk.core.CommandInputs, configurationOnly, checkForUpd
         addStringInputToGroup(UI_VERSION_GROUP_ID, UI_VERSION_DOWNLOAD_URL_ID, UI_VERSION_DOWNLOAD_URL_NAME, githubDownloadUrl, True)
 
     showHideCustomStlSettings(inputs)
-    showHideCustom3mfSettings(inputs)
 
 def showHideCustomStlSettings(inputs):
     if UI_STL_REFINEMENT_CUSTOM_VALUE in getConfiguration(CONF_STL_REFINEMENT_KEY):
@@ -231,19 +197,6 @@ def showHideCustomStlSettings(inputs):
         hideUiElement(inputs, CONF_STL_MAX_EDGE_LENGTH_KEY)
         hideUiElement(inputs, CONF_STL_ASPECT_RATIO_KEY)
 
-def showHideCustom3mfSettings(inputs):
-    if UI_3MF_REFINEMENT_CUSTOM_VALUE in getConfiguration(CONF_3MF_REFINEMENT_KEY):
-        # custom 3mf refinements are enabled. Show additional configuration fields
-        showUiElement(inputs, CONF_3MF_SURFACE_DEVIATION_KEY)
-        showUiElement(inputs, CONF_3MF_NORMAL_DEVIATION_KEY)
-        showUiElement(inputs, CONF_3MF_MAX_EDGE_LENGTH_KEY)
-        showUiElement(inputs, CONF_3MF_ASPECT_RATIO_KEY)
-    else:
-        # custom 3mf refinements are disabled. Hide additional configuration fields
-        hideUiElement(inputs, CONF_3MF_SURFACE_DEVIATION_KEY)
-        hideUiElement(inputs, CONF_3MF_NORMAL_DEVIATION_KEY)
-        hideUiElement(inputs, CONF_3MF_MAX_EDGE_LENGTH_KEY)
-        hideUiElement(inputs, CONF_3MF_ASPECT_RATIO_KEY)
 
 def getExportDirectory():
     # check if export direcotry is set
@@ -292,20 +245,8 @@ def validateConfiguration(inputs):
         # check if any refinement is selected
         validateCheckBoxDropDown(inputs, CONF_STL_REFINEMENT_KEY, CONF_STL_REFINEMENT_DEFAULT)
 
-    # check 3mf settings
-    if UI_EXPORT_TYPES_3MF_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-        # check if any export structure is selected
-        validateCheckBoxDropDown(inputs, CONF_3MF_STRUCTURE_KEY, CONF_3MF_STRUCTURE_DEFAULT)
-        # check if any refinement is selected
-        validateCheckBoxDropDown(inputs, CONF_3MF_REFINEMENT_KEY, CONF_3MF_REFINEMENT_DEFAULT)
-
-    # check step settings
-    if UI_EXPORT_TYPES_STEP_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-        # check if any export structure is selected
-        validateCheckBoxDropDown(inputs, CONF_STEP_STRUCTURE_KEY, CONF_STEP_STRUCTURE_DEFAULT)
-
     showHideCustomStlSettings(inputs)
-    showHideCustom3mfSettings(inputs)
+
 
 def validateExportDirectory():
     # check if export directory is defined
@@ -511,20 +452,6 @@ def totalNumberOfObjects(exportObjects):
 
         occurrenceBodies =  occurrenceBodies + len(exportObject.get(REC_BODIES))
 
-    if UI_EXPORT_TYPES_F3D_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-        if UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_F3D_STRUCTURE_KEY):
-            total = total + 1
-
-        if UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE in getConfiguration(CONF_F3D_STRUCTURE_KEY):
-            total = total + components
-
-    if UI_EXPORT_TYPES_STEP_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-        if UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_STEP_STRUCTURE_KEY):
-            total = total + 1
-
-        if UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE in getConfiguration(CONF_STEP_STRUCTURE_KEY):
-            total = total + components
-
     for refinement in getConfiguration(CONF_STL_REFINEMENT_KEY):
         if UI_EXPORT_TYPES_STL_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
             if UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
@@ -537,20 +464,6 @@ def totalNumberOfObjects(exportObjects):
                 total = total + occurrenceBodies
 
             if UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
-                total = total + topLevelOccurrences
-
-    for refinement in getConfiguration(CONF_3MF_REFINEMENT_KEY):
-        if UI_EXPORT_TYPES_3MF_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-            if UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY):
-                total = total + 1
-
-            if UI_STRUCTURE_ONE_FILE_PER_BODY_IN_COMPONENT_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY):
-                total = total + componentBodies
-
-            if UI_STRUCTURE_ONE_FILE_PER_BODY_IN_OCCURRENCE_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY):
-                total = total + occurrenceBodies
-
-            if UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY):
                 total = total + topLevelOccurrences
 
     logger.debug("components: %s", components)
@@ -624,7 +537,7 @@ def getExportName(projectName, designName, occurrenceFullPathName, bodyName, for
         # nameElements.append(extractVersion(designName))
 
     # add refinement name
-    if refinementName and (suffix == UI_EXPORT_TYPES_STL_VALUE or suffix == UI_EXPORT_TYPES_3MF_VALUE):
+    if refinementName and (suffix == UI_EXPORT_TYPES_STL_VALUE):
         nameElements.append(refinementName.lower())
 
     # assemble suffix name
@@ -808,137 +721,6 @@ def documentHasMeshBodies(exportObjects):
             return True
 
     return False
-
-def exportStepAsOneFile(projectName, designName, rootComponent, exportObjects, ao):
-    # create filename
-    fullFileName = getExportName(projectName, designName, "", "", True, True, "", UI_EXPORT_TYPES_STEP_VALUE, "")
-
-    # get step export options
-    stepExportOptions = ao.export_manager.createSTEPExportOptions(fullFileName, rootComponent)
-
-    # export design as single step file
-    exportResult = ao.export_manager.execute(stepExportOptions)
-    
-    # update summary
-    hasMeshBodies = documentHasMeshBodies(exportObjects)
-
-    if exportResult and not hasMeshBodies:
-        addInfoToSummary(UI_EXPORT_TYPES_STEP_VALUE, fullFileName)
-    else:
-        if hasMeshBodies:
-            addWarningToSummary(UI_EXPORT_TYPES_STEP_VALUE, "Mesh", fullFileName)
-        else:
-            addErrorToSummary(UI_EXPORT_TYPES_STEP_VALUE, "UK", fullFileName)
-
-    updateProgressDialog()
-
-def exportStepAsOneFilePerComponent(exportObjects, projectName, designName, ao):
-    # iterate over list of occurrences
-    for exportObject in exportObjects:
-        # check if component is unique
-        if not exportObject.get(REC_IS_UNIQUE):
-            continue
-
-        hasMeshBodies = exportObject.get(REC_HAS_MESH_BODIES)
-
-        # create filename
-        fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), "", False, True, "", UI_EXPORT_TYPES_STEP_VALUE, exportObject.get(REC_PART_NUMBER))
-
-        if len(exportObject.get(REC_BODIES)) == 0 and hasMeshBodies:
-            addWarningToSummary(UI_EXPORT_TYPES_STEP_VALUE, "Mesh", fullFileName)
-            continue
-
-        # Components with no bodies are REC_IS_TOP_LEVEL == True records with sub-components and no top level bodies. 
-        # Those records are creating duplicated / unwanted files in this scenario and can be skipped
-        if len(exportObject.get(REC_BODIES)) == 0:
-            continue
-
-        # get step export options
-        stepExportOptions = ao.export_manager.createSTEPExportOptions(fullFileName, exportObject.get(REC_OCCURRENCE).component)
-
-        # export component as single step file
-        exportResult = ao.export_manager.execute(stepExportOptions)
-
-        # update summary
-        logger.debug("hasMeshBody: %s", hasMeshBodies)
-        if exportResult and not hasMeshBodies:
-            addInfoToSummary(UI_EXPORT_TYPES_STEP_VALUE, fullFileName)
-        else:
-            if hasMeshBodies:
-                addWarningToSummary(UI_EXPORT_TYPES_STEP_VALUE, "Mesh", fullFileName)
-            else:
-                addErrorToSummary(UI_EXPORT_TYPES_STEP_VALUE, "UK", fullFileName)
-
-        updateProgressDialog()
-
-def exportF3dAsOneFile(projectName, designName, rootComponent, ao):
-    hasExternalLinks = False
-
-    # create filename
-    fullFileName = getExportName(projectName, designName, "", "", True, True, "", UI_EXPORT_TYPES_F3D_VALUE, "")
-
-    # check if design contains links to external components
-    for occurrence in rootComponent.allOccurrences:
-        if occurrence.isReferencedComponent:
-            logger.warning("%s contains links to an external designs. Skipping export", designName)
-            hasExternalLinks = True
-
-    if not hasExternalLinks:
-        # get f3d export options
-        f3dExportOptions = ao.export_manager.createFusionArchiveExportOptions(fullFileName, rootComponent)
-
-        # export design as single f3d file
-        exportResult = ao.export_manager.execute(f3dExportOptions)
-
-        # update summary
-        if exportResult:
-            addInfoToSummary(UI_EXPORT_TYPES_F3D_VALUE, fullFileName)
-        else:
-            addErrorToSummary(UI_EXPORT_TYPES_F3D_VALUE, "UK", fullFileName)
-    else:
-        # update external reference warning to summary
-        addErrorToSummary(UI_EXPORT_TYPES_F3D_VALUE, "Link", designName)
-
-    updateProgressDialog()
-
-def exportF3dAsOneFilePerComponent(exportObjects, projectName, designName, ao):
-    hasExternalLinks = False
-
-    # iterate over list of occurrences
-    for exportObject in exportObjects:
-        # check if component is unique
-        if not exportObject.get(REC_IS_UNIQUE):
-            continue
-
-        # Components with no bodies are REC_IS_TOP_LEVEL == True records with sub-components and no top level bodies. 
-        # Those records are creating duplicated / unwanted files in this scenario and can be skipped
-        if len(exportObject.get(REC_BODIES)) == 0:
-            continue
-
-        # create filename
-        fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), "", False, True, "", UI_EXPORT_TYPES_F3D_VALUE, exportObject.get(REC_PART_NUMBER))
-
-        if exportObject.get(REC_IS_REFERENCED_COMPONENT):
-            logger.warning("%s is a links to an external designs. Skipping export", exportObject.get(REC_OCCURRENCE_PATH))
-            hasExternalLinks = True
-
-        if not hasExternalLinks:
-            # get f3d export options
-            f3dExportOptions = ao.export_manager.createFusionArchiveExportOptions (fullFileName, exportObject.get(REC_OCCURRENCE).component)
-
-            # export component as single f3d file
-            exportResult = ao.export_manager.execute(f3dExportOptions)
-
-            # update summary
-            if exportResult:
-                addInfoToSummary(UI_EXPORT_TYPES_F3D_VALUE, fullFileName)
-            else:
-                addErrorToSummary(UI_EXPORT_TYPES_F3D_VALUE, "UK", fullFileName)
-        else:
-            # update external reference warning to summary
-            addErrorToSummary(UI_EXPORT_TYPES_F3D_VALUE, "Link", exportObject.get(REC_OCCURRENCE_PATH))
-
-        updateProgressDialog()
 
 def getStlExportOptions(ao, geometry, fullFileName, refinement):
     # get stl export options
@@ -1173,237 +955,6 @@ def exportStlAsOneFilePerTopOccurrence(exportObjects, projectName, designName, a
             except:
                 logger.error(traceback.format_exc())
 
-def get3mfExportOptions(ao, geometry, fullFileName, refinement):
-    # get 3mf export options
-    c3mfExportOptions = ao.export_manager.createC3MFExportOptions(geometry, fullFileName)
-
-    # set export resolution
-    if refinement == UI_3MF_REFINEMENT_LOW_VALUE:
-        c3mfExportOptions.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementLow
-
-    elif refinement == UI_3MF_REFINEMENT_MEDIUM_VALUE:
-        c3mfExportOptions.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementMedium
-
-    elif refinement == UI_3MF_REFINEMENT_HIGH_VALUE:
-        c3mfExportOptions.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementHigh
-
-    elif refinement == UI_3MF_REFINEMENT_ULTRA_VALUE:
-        c3mfExportOptions.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementCustom
-        c3mfExportOptions.surfaceDeviation = 0.000508
-        c3mfExportOptions.normalDeviation = 5.0000
-    elif refinement == UI_3MF_REFINEMENT_CUSTOM_VALUE:
-        c3mfExportOptions.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementCustom
-        c3mfExportOptions.surfaceDeviation = float(getConfiguration(CONF_3MF_SURFACE_DEVIATION_KEY))
-        c3mfExportOptions.normalDeviation = float(getConfiguration(CONF_3MF_NORMAL_DEVIATION_KEY))
-        c3mfExportOptions.maximumEdgeLength = float(getConfiguration(CONF_3MF_MAX_EDGE_LENGTH_KEY))
-        c3mfExportOptions.aspectRatio = float(getConfiguration(CONF_3MF_ASPECT_RATIO_KEY))
-
-    return c3mfExportOptions
-
-def export3mfAsOneFile(projectName, designName, rootComponent, exportObjects, ao):
-    for refinement in getConfiguration(CONF_3MF_REFINEMENT_KEY):
-        # cancel loop if user canceld the dialog
-        if progressDialog.wasCancelled:
-            progressDialog.hide()
-            break
-
-        refinementName = ""
-        if len(getConfiguration(CONF_3MF_REFINEMENT_KEY)) > 1:
-            # set refinement name if more than one refinement is defined to keep the exportname unique
-            refinementName = refinement
-
-        # create filename
-        fullFileName = getExportName(projectName, designName, "", "", True, True, refinementName, UI_EXPORT_TYPES_3MF_VALUE, "")
-
-        # get 3mf export options
-        c3mfExportOptions = get3mfExportOptions(ao, rootComponent, fullFileName, refinement)
-
-        # export design as single 3mf file
-        exportResult = ao.export_manager.execute(c3mfExportOptions)
-
-        # update summary
-        hasMeshBodies = documentHasMeshBodies(exportObjects)
-
-        if exportResult and not hasMeshBodies:
-            addInfoToSummary(UI_EXPORT_TYPES_3MF_VALUE, fullFileName)
-        else:
-            if hasMeshBodies:
-                addWarningToSummary(UI_EXPORT_TYPES_3MF_VALUE, "Mesh", fullFileName)
-            else:
-                addErrorToSummary(UI_EXPORT_TYPES_3MF_VALUE, "UK", fullFileName)
-
-        updateProgressDialog()
-
-def export3mfAsOneFilePerBodyInComponent(exportObjects, projectName, designName, ao):
-    for refinement in getConfiguration(CONF_3MF_REFINEMENT_KEY):
-        # cancel loop if user canceld the dialog
-        if progressDialog.wasCancelled:
-            progressDialog.hide()
-            break
-
-        # set refinement name
-        refinementName = ""
-        if len(getConfiguration(CONF_3MF_REFINEMENT_KEY)) > 1:
-            # set refinement name if more than one refinement is defined to keep the exportname unique
-            refinementName = refinement
-
-        # iterate over list of occurrences
-        for exportObject in exportObjects:
-            # cancel loop if user canceld the dialog
-            if progressDialog.wasCancelled:
-                progressDialog.hide()
-                break
-
-            # check if component is unique
-            if not exportObject.get(REC_IS_UNIQUE):
-                continue
-
-            hasMeshBodies = exportObject.get(REC_HAS_MESH_BODIES)
-
-            if len(exportObject.get(REC_BODIES)) == 0 and hasMeshBodies:
-                path = ""
-                if exportObject.get(REC_OCCURRENCE) != "":
-                    path = exportObject.get(REC_OCCURRENCE).name
-                else:
-                    path = "root"
-
-                addWarningToSummary(UI_EXPORT_TYPES_3MF_VALUE, "Mesh", path)
-            
-            # Components with no bodies are REC_IS_TOP_LEVEL == True records with sub-components and no top level bodies. 
-            # Those records are creating duplicated / unwanted files in this scenario and can be skipped
-            if len(exportObject.get(REC_BODIES)) == 0:
-                continue
-
-            # iterate over list of bodies
-            for body in exportObject.get(REC_BODIES):
-                # cancel loop if user canceld the dialog
-                if progressDialog.wasCancelled:
-                    progressDialog.hide()
-                    break
-
-                # create filename
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, UI_EXPORT_TYPES_3MF_VALUE, "")
-
-                # get 3mf export options
-                c3mfExportOptions = get3mfExportOptions(ao, body, fullFileName, refinement)
-
-                # export body as single 3mf file
-                exportResult = ao.export_manager.execute(c3mfExportOptions)
-
-                # update summary
-                if exportResult:
-                    addInfoToSummary(UI_EXPORT_TYPES_3MF_VALUE, fullFileName)
-                else:
-                    addErrorToSummary(UI_EXPORT_TYPES_3MF_VALUE, "UK", fullFileName)
-
-                updateProgressDialog()
-
-def export3mfAsOneFilePerBodyInOccurrence(exportObjects, projectName, designName, ao):
-    # generate exports for each selected refinement
-    for refinement in getConfiguration(CONF_3MF_REFINEMENT_KEY):
-        # cancel loop if user canceld the dialog
-        if progressDialog.wasCancelled:
-            progressDialog.hide()
-            break
-        # set refinement name
-
-        refinementName = ""
-        if len(getConfiguration(CONF_3MF_REFINEMENT_KEY)) > 1:
-            # set refinement name if more than one refinement is defined to keep the exportname unique
-            refinementName = refinement
-
-        # iterate over list of occurrences
-        for exportObject in exportObjects:
-            # cancel loop if user canceld the dialog
-            if progressDialog.wasCancelled:
-                progressDialog.hide()
-                break
-
-            # Components with no bodies are REC_IS_TOP_LEVEL == True records with sub-components and no top level bodies. 
-            # Those records are creating duplicated / unwanted files in this scenario and can be skipped
-            if len(exportObject.get(REC_BODIES)) == 0:
-                continue
-
-            hasMeshBodies = exportObject.get(REC_HAS_MESH_BODIES)
-
-            if len(exportObject.get(REC_BODIES)) == 0 and hasMeshBodies:
-                path = ""
-                if exportObject.get(REC_OCCURRENCE) != "":
-                    path = exportObject.get(REC_OCCURRENCE).name
-                else:
-                    path = "root"
-                    
-                addWarningToSummary(UI_EXPORT_TYPES_3MF_VALUE, "Mesh", path)
-
-            # iterate over list of bodies
-            for body in exportObject.get(REC_BODIES):
-                # cancel loop if user canceld the dialog
-                if progressDialog.wasCancelled:
-                    progressDialog.hide()
-                    break
-
-                # create filename but remove occurrence id unless they're part of the occurrence name in the temporary document
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, UI_EXPORT_TYPES_3MF_VALUE, "")
-
-                # get 3mf export options
-                c3mfExportOptions = get3mfExportOptions(ao, body, fullFileName, refinement)
-
-                # export body as single 3mf file
-                exportResult = ao.export_manager.execute(c3mfExportOptions)
-
-                # update summary
-                if exportResult:
-                    addInfoToSummary(UI_EXPORT_TYPES_3MF_VALUE, fullFileName)
-                else:
-                    addErrorToSummary(UI_EXPORT_TYPES_3MF_VALUE, "UK", fullFileName)
-
-                updateProgressDialog()
-
-def export3mfAsOneFilePerTopOccurrence(exportObjects, projectName, designName, ao):
-    # generate exports for each selected refinement
-    for refinement in getConfiguration(CONF_3MF_REFINEMENT_KEY):
-        # cancel loop if user canceld the dialog
-        if progressDialog.wasCancelled:
-            progressDialog.hide()
-            break
-        # set refinement name
-
-        refinementName = ""
-        if len(getConfiguration(CONF_3MF_REFINEMENT_KEY)) > 1:
-            # set refinement name if more than one refinement is defined to keep the exportname unique
-            refinementName = refinement
-
-        # iterate over list of occurrences
-        for exportObject in exportObjects:
-            try:
-                # cancel loop if user canceld the dialog
-                if progressDialog.wasCancelled:
-                    progressDialog.hide()
-                    break
-
-                # check if component is unique+
-                if not exportObject.get(REC_IS_TOP_LEVEL):
-                    continue
-
-                # create filename but remove occurrence id unless they're part of the occurrence name in the temporary document
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), "", False, True, refinementName, UI_EXPORT_TYPES_3MF_VALUE, "")
-
-                # get 3mf export options
-                c3mfExportOptions = get3mfExportOptions(ao, exportObject.get(REC_OCCURRENCE), fullFileName, refinement)
-
-                # export body as single 3mf file
-                exportResult = ao.export_manager.execute(c3mfExportOptions)
-
-                # update summary
-                if exportResult:
-                    addInfoToSummary(UI_EXPORT_TYPES_3MF_VALUE, fullFileName)
-                else:
-                    addErrorToSummary(UI_EXPORT_TYPES_3MF_VALUE, "UK", fullFileName)
-
-                updateProgressDialog()
-            except:
-                logger.error(traceback.format_exc())
-
 def resetData():
     global progressDialog
     global progressValue
@@ -1511,23 +1062,6 @@ class ExportItExportDesignCommand(apper.Fusion360CommandBase):
 
             tmpExportObjects = []
             
-            if not progressDialog.wasCancelled and UI_EXPORT_TYPES_F3D_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-                # export design as one step file
-                if  not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_F3D_STRUCTURE_KEY):
-                    exportF3dAsOneFile(projectName, designName, rootComponent, ao)
-
-                # export each component as individual step files
-                if  not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE in getConfiguration(CONF_F3D_STRUCTURE_KEY):
-                    exportF3dAsOneFilePerComponent(exportObjects, projectName, designName, ao)
-
-            if not progressDialog.wasCancelled and UI_EXPORT_TYPES_STEP_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-                # export design as one step file
-                if  not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_STEP_STRUCTURE_KEY):
-                    exportStepAsOneFile(projectName, designName, rootComponent, exportObjects, ao)
-
-                # export each component as individual step files
-                if  not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_COMPONENT_VALUE in getConfiguration(CONF_STEP_STRUCTURE_KEY):
-                    exportStepAsOneFilePerComponent(exportObjects, projectName, designName, ao)
 
             if not progressDialog.wasCancelled and UI_EXPORT_TYPES_STL_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
                 # export design as one stl file
@@ -1553,34 +1087,6 @@ class ExportItExportDesignCommand(apper.Fusion360CommandBase):
                     # export each top level occurrence as individual stl files
                     if not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
                         exportStlAsOneFilePerTopOccurrence(tmpExportObjects, projectName, designName, ao)
-
-            if not progressDialog.wasCancelled and UI_EXPORT_TYPES_3MF_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-                # export design as one 3mf file
-                if  not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY):
-                    export3mfAsOneFile(projectName, designName, rootComponent, exportObjects, ao)
-
-                # export each body in component as individual 3mf files
-                if not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_BODY_IN_COMPONENT_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY):
-                    export3mfAsOneFilePerBodyInComponent(exportObjects, projectName, designName, ao)
-
-                if not progressDialog.wasCancelled and (UI_STRUCTURE_ONE_FILE_PER_BODY_IN_OCCURRENCE_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY)
-                    or UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY)):
-
-                    if not tmpExportObjects:
-                        # copy exportObjects into a temporary document and convert all occurrences into unique components.
-                        tmpDocument, tmpRootComponent = copyDesignToExportDocument(exportObjects)
-
-                        # regenerate list of export objects based
-                        tmpExportObjects = getExportObjects(tmpRootComponent, [], False)
-
-                    # export each body in occurrence as individual 3mf files
-                    if not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_BODY_IN_OCCURRENCE_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY):
-                        export3mfAsOneFilePerBodyInOccurrence(tmpExportObjects, projectName, designName, ao)
-
-                    # export each top level occurrence as individual 3mf files
-                    if not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_3MF_STRUCTURE_KEY):
-                        export3mfAsOneFilePerTopOccurrence(tmpExportObjects, projectName, designName, ao)
-
 
             # hide progress dialog
             if progressDialog.isShowing:
