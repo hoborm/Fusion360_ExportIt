@@ -18,7 +18,7 @@ UI_STL_REFINEMENT_MEDIUM_VALUE = 'Medium'                                       
 UI_STL_REFINEMENT_LOW_VALUE = 'Low'                                                         # refinement low
 UI_STL_REFINEMENT_CUSTOM_VALUE = 'Custom'                                                   # refinement custom
 UI_SELECTION_FILTER_BODY_VALUE = 'SolidBodies'                                              # Filter name Solid Body
-UI_EXPORT_TYPES_STL_VALUE = 'stl'                                                           # STL format
+#UI_EXPORT_TYPES_STL_VALUE = 'stl'                                                           # STL format
 UI_SHOW_SUMMARY_FOR_INFO_VALUE = 'Info'                                                     # Show info, warning and error messages
 UI_SHOW_SUMMARY_FOR_WARNING_VALUE = 'Warning'                                               # Show warning and error messages
 UI_SHOW_SUMMARY_FOR_ERROR_VALUE= 'Error'                                                    # Show error messages
@@ -37,8 +37,6 @@ UI_EXPORT_OPTIONS_GROUP_NAME = 'Export Options'                                 
 UI_EXPORT_OPTIONS_BODIES_SELECTION_ID = 'selectedBodiesAndOccurrencesId'                    # Id of the Occurrences selection command
 UI_EXPORT_OPTIONS_BODIES_SELECTION_NAME = 'Export Bodies'                                   # Label for the occurrences selection command
 UI_EXPORT_OPTIONS_BODIES_SELECTION_VALUES = [UI_SELECTION_FILTER_BODY_VALUE]                # List of applied filters
-UI_EXPORT_OPTIONS_TYPE_NAME = 'Export Types'                                                # Name of the field that contains the export types
-UI_EXPORT_OPTIONS_TYPE_VALUES = [UI_EXPORT_TYPES_STL_VALUE]                              # Elements of the dropdown list
 UI_EXPORT_OPTIONS_EXCLUDE_LINKS_NAME = 'Exclude Links'                                      # Name of the field that contains the option to exclude external links from the export
 UI_EXPORT_OPTIONS_EXCLUDE_COMPONENTS_NAME = 'Exclude Components'                            # List of occurrences that should be excluded
 
@@ -141,8 +139,7 @@ CONF_VERSION_KEY = 'version'                                                    
 CONF_VERSION_DEFAULT = '1.2.0'                                                              # Default version of the default configuration
 
 # configuration - export options
-CONF_EXPORT_OPTIONS_TYPE_KEY = 'exportTypes'                                                # Name of the element that contains the export types
-CONF_EXPORT_OPTIONS_TYPE_DEFAULT = [UI_EXPORT_TYPES_STL_VALUE]                         # Valid values STEP, STL
+#CONF_EXPORT_OPTIONS_TYPE_DEFAULT = [UI_EXPORT_TYPES_STL_VALUE]                         # Valid values STEP, STL
 CONF_EXPORT_OPTIONS_EXCLUDE_LINKS_KEY = 'excludeExternalLinks'                              # Name of the element that contains the export types
 CONF_EXPORT_OPTIONS_EXCLUDE_LINKS_DEFAULT = False                                           # True if external links should be exclude, otherwise False
 CONF_EXPORT_OPTIONS_EXCLUDE_COMPONENTS_KEY = 'excludeComponents'                            # List of occurrences that should be excluded
