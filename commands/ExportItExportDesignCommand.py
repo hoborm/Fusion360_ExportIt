@@ -939,6 +939,15 @@ def exportStlAsOneFilePerTopOccurrence(exportObjects, projectName, designName, a
             except:
                 logger.error(traceback.format_exc())
 
+def closeTempDocument(tempDocument):
+    try:
+        if tempDocument:
+            tempDocument.close(False)
+            logger.debug("Temporary document closed without saving")
+    except:
+        logger.error("Failed to close temporary document")
+        logger.error(traceback.format_exc())
+        
 def resetData():
     global progressDialog
     global progressValue
@@ -1059,18 +1068,23 @@ class ExportItExportDesignCommand(apper.Fusion360CommandBase):
                 if not progressDialog.wasCancelled and (UI_STRUCTURE_ONE_FILE_PER_BODY_IN_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY)
                     or UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY)):
                     # copy exportObjects into a temporary document and convert all occurrences into unique components.
-                    tmpDocument, tmpRootComponent = copyDesignToExportDocument(exportObjects)
+                    tmpDocument = None
+                    try:
+                        tmpDocument, tmpRootComponent = copyDesignToExportDocument(exportObjects)
+                        # regenerate list of export objects based
+                        tmpExportObjects = getExportObjects(tmpRootComponent, [], False)
+    
+                        # export each body in occurrence as individual stl files
+                        if not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_BODY_IN_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
+                            exportStlAsOneFilePerBodyInOccurrence(tmpExportObjects, projectName, designName, ao)
+    
+                        # export each top level occurrence as individual stl files
+                        if not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
+                            exportStlAsOneFilePerTopOccurrence(tmpExportObjects, projectName, designName, ao)
+                    finally:
+                        closeTempDocument(tmpDocument)
 
-                    # regenerate list of export objects based
-                    tmpExportObjects = getExportObjects(tmpRootComponent, [], False)
-
-                    # export each body in occurrence as individual stl files
-                    if not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_BODY_IN_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
-                        exportStlAsOneFilePerBodyInOccurrence(tmpExportObjects, projectName, designName, ao)
-
-                    # export each top level occurrence as individual stl files
-                    if not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
-                        exportStlAsOneFilePerTopOccurrence(tmpExportObjects, projectName, designName, ao)
+                    
 
             # hide progress dialog
             if progressDialog.isShowing:
