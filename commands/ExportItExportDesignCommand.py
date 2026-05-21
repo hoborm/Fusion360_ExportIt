@@ -475,7 +475,7 @@ def extractVersion(name):
     # keeps only "v2" from "my_objectv2"
     return re.sub(r'^.*(v[0-9]+)$', r'\1', name)
 
-def getExportName(projectName, designName, occurrenceFullPathName, bodyName, forceAddDesignName, removeOccurrenceNumber, refinementName, suffix, partId):
+def getExportName(projectName, designName, occurrenceFullPathName, bodyName, forceAddDesignName, removeOccurrenceNumber, refinementName, partId):
     nameElements = []
 
     # create export directory path
@@ -525,7 +525,7 @@ def getExportName(projectName, designName, occurrenceFullPathName, bodyName, for
         nameElements.append(refinementName.lower())
 
     # assemble suffix name
-    nameElements.append(suffix.lower())
+    nameElements.append("stl")
 
     # assemble filename
     fileName = elementSeparator.join(nameElements)
@@ -747,7 +747,7 @@ def exportStlAsOneFile(projectName, designName, rootComponent, exportObjects, ao
             refinementName = refinement
 
         # create filename
-        fullFileName = getExportName(projectName, designName, "", "", True, True, refinementName, "stl", "")
+        fullFileName = getExportName(projectName, designName, "", "", True, True, refinementName, "")
 
         # get stl export options
         stlExportOptions = getStlExportOptions(ao, rootComponent, fullFileName, refinement)
@@ -816,7 +816,7 @@ def exportStlAsOneFilePerBodyInComponent(exportObjects, projectName, designName,
                     break
 
                 # create filename
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, "stl", "")
+                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, "")
 
                 # get stl export options
                 stlExportOptions = getStlExportOptions(ao, body, fullFileName, refinement)
@@ -878,7 +878,7 @@ def exportStlAsOneFilePerBodyInOccurrence(exportObjects, projectName, designName
 
                 body.name = body.name +" "+extractVersion(designName)
                 # create filename but remove occurrence id unless they're part of the occurrence name in the temporary document
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, "stl", "")
+                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, "")
 
                 # get stl export options
                 stlExportOptions = getStlExportOptions(ao, body, fullFileName, refinement)
@@ -921,7 +921,7 @@ def exportStlAsOneFilePerTopOccurrence(exportObjects, projectName, designName, a
                     continue
 
                 # create filename but remove occurrence id unless they're part of the occurrence name in the temporary document
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), "", False, True, refinementName, "stl", "")
+                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), "", False, True, refinementName, "")
 
                 # get stl export options
                 stlExportOptions = getStlExportOptions(ao, exportObject.get(REC_OCCURRENCE), fullFileName, refinement)
