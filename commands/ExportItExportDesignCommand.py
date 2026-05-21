@@ -23,7 +23,7 @@ def createDefaultConfiguration():
     defaultConfiguration[CONF_VERSION_KEY] = CONF_VERSION_DEFAULT
 
     # export options
-    defaultConfiguration[CONF_EXPORT_OPTIONS_TYPE_KEY] = CONF_EXPORT_OPTIONS_TYPE_DEFAULT
+#    defaultConfiguration["exportTypes"] = CONF_EXPORT_OPTIONS_TYPE_DEFAULT
     defaultConfiguration[CONF_EXPORT_OPTIONS_EXCLUDE_COMPONENTS_KEY] = CONF_EXPORT_OPTIONS_EXCLUDE_COMPONENTS_DEFAULT
     defaultConfiguration[CONF_EXPORT_OPTIONS_EXCLUDE_LINKS_KEY] = CONF_EXPORT_OPTIONS_EXCLUDE_LINKS_DEFAULT
 
@@ -110,9 +110,7 @@ def initializeUi(inputs :adsk.core.CommandInputs, configurationOnly, checkForUpd
     if not configurationOnly:
         # do not show in the configuration editor
         addSelectionCommandToInputs(UI_EXPORT_OPTIONS_GROUP_ID, UI_EXPORT_OPTIONS_BODIES_SELECTION_ID, UI_EXPORT_OPTIONS_BODIES_SELECTION_NAME, UI_EXPORT_OPTIONS_BODIES_SELECTION_VALUES)
-
-    addCheckBoxDropDown(UI_EXPORT_OPTIONS_GROUP_ID, CONF_EXPORT_OPTIONS_TYPE_KEY, UI_EXPORT_OPTIONS_TYPE_NAME, UI_EXPORT_OPTIONS_TYPE_VALUES, getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY))
-
+    
     if not configurationOnly:
         addCheckBoxDropDown(UI_EXPORT_OPTIONS_GROUP_ID, CONF_EXPORT_OPTIONS_EXCLUDE_COMPONENTS_KEY, UI_EXPORT_OPTIONS_EXCLUDE_COMPONENTS_NAME, initializeExcludeComponentList(), getConfiguration(CONF_EXPORT_OPTIONS_EXCLUDE_COMPONENTS_KEY))
 
@@ -234,14 +232,13 @@ def validateCheckBoxDropDown(inputs, confKey, confDefaults):
 
 def validateConfiguration(inputs):
     # check if any export type is selected
-    validateCheckBoxDropDown(inputs, CONF_EXPORT_OPTIONS_TYPE_KEY, CONF_EXPORT_OPTIONS_TYPE_DEFAULT)
+#    validateCheckBoxDropDown(inputs, "exportTypes", CONF_EXPORT_OPTIONS_TYPE_DEFAULT)
 
     # check stl settings
-    if UI_EXPORT_TYPES_STL_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-        # check if any export structure is selected
-        validateCheckBoxDropDown(inputs, CONF_STL_STRUCTURE_KEY, CONF_STL_STRUCTURE_DEFAULT)
-        # check if any refinement is selected
-        validateCheckBoxDropDown(inputs, CONF_STL_REFINEMENT_KEY, CONF_STL_REFINEMENT_DEFAULT)
+    # check if any export structure is selected
+    validateCheckBoxDropDown(inputs, CONF_STL_STRUCTURE_KEY, CONF_STL_STRUCTURE_DEFAULT)
+    # check if any refinement is selected
+    validateCheckBoxDropDown(inputs, CONF_STL_REFINEMENT_KEY, CONF_STL_REFINEMENT_DEFAULT)
 
     showHideCustomStlSettings(inputs)
 
@@ -451,18 +448,14 @@ def totalNumberOfObjects(exportObjects):
         occurrenceBodies =  occurrenceBodies + len(exportObject.get(REC_BODIES))
 
     for refinement in getConfiguration(CONF_STL_REFINEMENT_KEY):
-        if UI_EXPORT_TYPES_STL_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
-            if UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
-                total = total + 1
-
-            if UI_STRUCTURE_ONE_FILE_PER_BODY_IN_COMPONENT_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
-                total = total + componentBodies
-
-            if UI_STRUCTURE_ONE_FILE_PER_BODY_IN_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
-                total = total + occurrenceBodies
-
-            if UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
-                total = total + topLevelOccurrences
+        if UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
+            total = total + 1
+        if UI_STRUCTURE_ONE_FILE_PER_BODY_IN_COMPONENT_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
+            total = total + componentBodies
+        if UI_STRUCTURE_ONE_FILE_PER_BODY_IN_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
+            total = total + occurrenceBodies
+        if UI_STRUCTURE_ONE_FILE_PER_TOP_LEVEL_OCCURRENCE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
+            total = total + topLevelOccurrences
 
     logger.debug("components: %s", components)
     logger.debug("componentBodies: %s", componentBodies)
@@ -528,7 +521,7 @@ def getExportName(projectName, designName, occurrenceFullPathName, bodyName, for
         # nameElements.append(extractVersion(designName))
 
     # add refinement name
-    if refinementName and (suffix == UI_EXPORT_TYPES_STL_VALUE):
+    if refinementName:
         nameElements.append(refinementName.lower())
 
     # assemble suffix name
@@ -754,7 +747,7 @@ def exportStlAsOneFile(projectName, designName, rootComponent, exportObjects, ao
             refinementName = refinement
 
         # create filename
-        fullFileName = getExportName(projectName, designName, "", "", True, True, refinementName, UI_EXPORT_TYPES_STL_VALUE, "")
+        fullFileName = getExportName(projectName, designName, "", "", True, True, refinementName, "stl", "")
 
         # get stl export options
         stlExportOptions = getStlExportOptions(ao, rootComponent, fullFileName, refinement)
@@ -766,12 +759,12 @@ def exportStlAsOneFile(projectName, designName, rootComponent, exportObjects, ao
         hasMeshBodies = documentHasMeshBodies(exportObjects)
 
         if exportResult and not hasMeshBodies:
-            addInfoToSummary(UI_EXPORT_TYPES_STL_VALUE, fullFileName)
+            addInfoToSummary("stl", fullFileName)
         else:
             if hasMeshBodies:
-                addWarningToSummary(UI_EXPORT_TYPES_STL_VALUE, "Mesh", fullFileName)
+                addWarningToSummary("stl", "Mesh", fullFileName)
             else:
-                addErrorToSummary(UI_EXPORT_TYPES_STL_VALUE, "UK", fullFileName)
+                addErrorToSummary("stl", "UK", fullFileName)
 
         updateProgressDialog()
 
@@ -808,7 +801,7 @@ def exportStlAsOneFilePerBodyInComponent(exportObjects, projectName, designName,
                 else:
                     path = "root"
 
-                addWarningToSummary(UI_EXPORT_TYPES_STL_VALUE, "Mesh", path)
+                addWarningToSummary("stl", "Mesh", path)
             
             # Components with no bodies are REC_IS_TOP_LEVEL == True records with sub-components and no top level bodies. 
             # Those records are creating duplicated / unwanted files in this scenario and can be skipped
@@ -823,7 +816,7 @@ def exportStlAsOneFilePerBodyInComponent(exportObjects, projectName, designName,
                     break
 
                 # create filename
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, UI_EXPORT_TYPES_STL_VALUE, "")
+                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, "stl", "")
 
                 # get stl export options
                 stlExportOptions = getStlExportOptions(ao, body, fullFileName, refinement)
@@ -833,9 +826,9 @@ def exportStlAsOneFilePerBodyInComponent(exportObjects, projectName, designName,
 
                 # update summary
                 if exportResult:
-                    addInfoToSummary(UI_EXPORT_TYPES_STL_VALUE, fullFileName)
+                    addInfoToSummary("stl", fullFileName)
                 else:
-                    addErrorToSummary(UI_EXPORT_TYPES_STL_VALUE, "UK", fullFileName)
+                    addErrorToSummary("stl", "UK", fullFileName)
 
                 updateProgressDialog()
 
@@ -874,7 +867,7 @@ def exportStlAsOneFilePerBodyInOccurrence(exportObjects, projectName, designName
                 else:
                     path = "root"
                     
-                addWarningToSummary(UI_EXPORT_TYPES_STL_VALUE, "Mesh", path)
+                addWarningToSummary("stl", "Mesh", path)
 
             # iterate over list of bodies
             for body in exportObject.get(REC_BODIES):
@@ -885,7 +878,7 @@ def exportStlAsOneFilePerBodyInOccurrence(exportObjects, projectName, designName
 
                 body.name = body.name +" "+extractVersion(designName)
                 # create filename but remove occurrence id unless they're part of the occurrence name in the temporary document
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, UI_EXPORT_TYPES_STL_VALUE, "")
+                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, "stl", "")
 
                 # get stl export options
                 stlExportOptions = getStlExportOptions(ao, body, fullFileName, refinement)
@@ -895,9 +888,9 @@ def exportStlAsOneFilePerBodyInOccurrence(exportObjects, projectName, designName
 
                 # update summary
                 if exportResult:
-                    addInfoToSummary(UI_EXPORT_TYPES_STL_VALUE, fullFileName)
+                    addInfoToSummary("stl", fullFileName)
                 else:
-                    addErrorToSummary(UI_EXPORT_TYPES_STL_VALUE, "UK", fullFileName)
+                    addErrorToSummary("stl", "UK", fullFileName)
 
                 updateProgressDialog()
 
@@ -928,7 +921,7 @@ def exportStlAsOneFilePerTopOccurrence(exportObjects, projectName, designName, a
                     continue
 
                 # create filename but remove occurrence id unless they're part of the occurrence name in the temporary document
-                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), "", False, True, refinementName, UI_EXPORT_TYPES_STL_VALUE, "")
+                fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), "", False, True, refinementName, "stl", "")
 
                 # get stl export options
                 stlExportOptions = getStlExportOptions(ao, exportObject.get(REC_OCCURRENCE), fullFileName, refinement)
@@ -938,9 +931,9 @@ def exportStlAsOneFilePerTopOccurrence(exportObjects, projectName, designName, a
 
                 # update summary
                 if exportResult:
-                    addInfoToSummary(UI_EXPORT_TYPES_STL_VALUE, fullFileName)
+                    addInfoToSummary("stl", fullFileName)
                 else:
-                    addErrorToSummary(UI_EXPORT_TYPES_STL_VALUE, "UK", fullFileName)
+                    addErrorToSummary("stl", "UK", fullFileName)
 
                 updateProgressDialog()
             except:
@@ -1054,7 +1047,7 @@ class ExportItExportDesignCommand(apper.Fusion360CommandBase):
             tmpExportObjects = []
             
 
-            if not progressDialog.wasCancelled and UI_EXPORT_TYPES_STL_VALUE in getConfiguration(CONF_EXPORT_OPTIONS_TYPE_KEY):
+            if not progressDialog.wasCancelled:
                 # export design as one stl file
                 if  not progressDialog.wasCancelled and UI_STRUCTURE_ONE_FILE_VALUE in getConfiguration(CONF_STL_STRUCTURE_KEY):
                     exportStlAsOneFile(projectName, designName, rootComponent, exportObjects, ao)
