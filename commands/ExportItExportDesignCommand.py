@@ -567,6 +567,10 @@ def removeVersionTag(name):
 
     return re.sub(r' v[0-9]*', '', name)
 
+def extractVersion(name):
+    # keeps only "v2" from "my_objectv2"
+    return re.sub(r'^.*(v[0-9]+)$', r'\1', name)
+
 def getExportName(projectName, designName, occurrenceFullPathName, bodyName, forceAddDesignName, removeOccurrenceNumber, refinementName, suffix, partId):
     nameElements = []
 
@@ -617,6 +621,7 @@ def getExportName(projectName, designName, occurrenceFullPathName, bodyName, for
     # add body's name
     if bodyName:
         nameElements.append(bodyName)
+        # nameElements.append(extractVersion(designName))
 
     # add refinement name
     if refinementName and (suffix == UI_EXPORT_TYPES_STL_VALUE or suffix == UI_EXPORT_TYPES_3MF_VALUE):
@@ -1105,6 +1110,7 @@ def exportStlAsOneFilePerBodyInOccurrence(exportObjects, projectName, designName
                     progressDialog.hide()
                     break
 
+                body.name = body.name +" "+extractVersion(designName)
                 # create filename but remove occurrence id unless they're part of the occurrence name in the temporary document
                 fullFileName = getExportName(projectName, designName, exportObject.get(REC_OCCURRENCE_PATH), body.name, False, True, refinementName, UI_EXPORT_TYPES_STL_VALUE, "")
 
