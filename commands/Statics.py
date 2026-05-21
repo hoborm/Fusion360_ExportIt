@@ -93,7 +93,6 @@ UI_EXPORT_DIRECTORY_RESET_DEFAULT = False                                       
 UI_EXPORT_DIRECTORY_ADD_PROJECT_NAME_NAME = 'Add Project Name'                              # True if the name of the project should be added to the export directory otherwise False
 UI_EXPORT_DIRECTORY_ADD_DESIGN_NAME_NAME = 'Add Design Name'                                # True if the name of the design should be added to the export directory otherwise False
 UI_EXPORT_DIRECTORY_ADD_DENSITY_NAME_NAME = 'Add Refinement Name'                           # Add density name to the export directory (stl only)
-UI_EXPORT_DIRECTORY_EXPORT_TYPE_NAME = 'Add Export Type'                                    # True if the name of the export type should be added to the export directory otherwise False
 
 # user interface - filename options
 UI_FILENAME_OPTIONS_GROUP_ID = 'FilenameOptions'                                            # Group id that contains the filename options UI elements
@@ -174,8 +173,6 @@ CONF_EXPORT_DIRECTORY_ADD_DESIGN_NAME_KEY = 'addDesignNameToDirectory'          
 CONF_EXPORT_DIRECTORY_ADD_DESIGN_NAME_DEFAULT = True                                        # Valid values for the default: True, False
 CONF_EXPORT_DIRECTORY_ADD_DENSITY_NAME_KEY = 'addDensityTypeToDirectory'                    # Valid values for the default: True, False
 CONF_EXPORT_DIRECTORY_ADD_DENSITY_NAME_DEFAULT = False                                      # True if the name of the density should be added to the export directory otherwise False
-CONF_EXPORT_DIRECTORY_ADD_EXPORT_TYPE_KEY = 'addExportTypeToDirectory'                      # True if the name of the export type should be added to the export directory otherwise False
-CONF_EXPORT_DIRECTORY_ADD_EXPORT_TYPE_DEFAULT = True                                        # Valid values for the default: True, False
 
 # configuration - filename options
 CONF_FILENAME_ADD_PROJECT_NAME_KEY = 'addProjectNameToFilename'                             # True if the name of the project should be added to the export name otherwise False

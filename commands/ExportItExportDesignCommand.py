@@ -41,7 +41,6 @@ def createDefaultConfiguration():
     defaultConfiguration[CONF_EXPORT_DIRECTORY_ADD_PROJECT_NAME_KEY] = CONF_EXPORT_DIRECTORY_ADD_PROJECT_NAME_DEFAULT
     defaultConfiguration[CONF_EXPORT_DIRECTORY_ADD_DESIGN_NAME_KEY] = CONF_EXPORT_DIRECTORY_ADD_DESIGN_NAME_DEFAULT
     defaultConfiguration[CONF_EXPORT_DIRECTORY_ADD_DENSITY_NAME_KEY] = CONF_EXPORT_DIRECTORY_ADD_DENSITY_NAME_DEFAULT
-    defaultConfiguration[CONF_EXPORT_DIRECTORY_ADD_EXPORT_TYPE_KEY] = CONF_EXPORT_DIRECTORY_ADD_EXPORT_TYPE_DEFAULT
 
     # filename options
     defaultConfiguration[CONF_FILENAME_ADD_PROJECT_NAME_KEY] = CONF_FILENAME_ADD_PROJECT_NAME_DEFAULT
@@ -141,7 +140,6 @@ def initializeUi(inputs :adsk.core.CommandInputs, configurationOnly, checkForUpd
     addBoolInputToGroup(UI_EXPORT_DIRECTORY_OPTIONS_GROUP_ID, UI_EXPORT_DIRECTORY_RESET_ID, UI_EXPORT_DIRECTORY_RESET_NAME, UI_EXPORT_DIRECTORY_RESET_DEFAULT)
     addBoolInputToGroup(UI_EXPORT_DIRECTORY_OPTIONS_GROUP_ID, CONF_EXPORT_DIRECTORY_ADD_PROJECT_NAME_KEY, UI_EXPORT_DIRECTORY_ADD_PROJECT_NAME_NAME, getConfiguration(CONF_EXPORT_DIRECTORY_ADD_PROJECT_NAME_KEY))
     addBoolInputToGroup(UI_EXPORT_DIRECTORY_OPTIONS_GROUP_ID, CONF_EXPORT_DIRECTORY_ADD_DESIGN_NAME_KEY, UI_EXPORT_DIRECTORY_ADD_DESIGN_NAME_NAME, getConfiguration(CONF_EXPORT_DIRECTORY_ADD_DESIGN_NAME_KEY))
-    addBoolInputToGroup(UI_EXPORT_DIRECTORY_OPTIONS_GROUP_ID, CONF_EXPORT_DIRECTORY_ADD_EXPORT_TYPE_KEY, UI_EXPORT_DIRECTORY_EXPORT_TYPE_NAME, getConfiguration(CONF_EXPORT_DIRECTORY_ADD_EXPORT_TYPE_KEY))
     addBoolInputToGroup(UI_EXPORT_DIRECTORY_OPTIONS_GROUP_ID, CONF_EXPORT_DIRECTORY_ADD_DENSITY_NAME_KEY, UI_EXPORT_DIRECTORY_ADD_DENSITY_NAME_NAME, getConfiguration(CONF_EXPORT_DIRECTORY_ADD_DENSITY_NAME_KEY))
 
     # filename options
@@ -496,13 +494,6 @@ def getExportName(projectName, designName, occurrenceFullPathName, bodyName, for
     if getConfiguration(CONF_EXPORT_DIRECTORY_ADD_DESIGN_NAME_KEY):
         exportDirectory = exportDirectory + removeVersionTag(designName) + "/"
 
-    if getConfiguration(CONF_EXPORT_DIRECTORY_ADD_EXPORT_TYPE_KEY):
-        exportDirectory = exportDirectory + suffix
-
-        if getConfiguration(CONF_EXPORT_DIRECTORY_ADD_DENSITY_NAME_KEY) and refinementName and suffix == UI_EXPORT_TYPES_STL_VALUE:
-            exportDirectory = exportDirectory + " - " + refinementName.lower()
-
-        exportDirectory = exportDirectory + "/"
 
     os.makedirs(exportDirectory, 0o777, True)
 
